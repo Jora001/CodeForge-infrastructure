@@ -40,6 +40,8 @@ The repository has a `.env.example` file — a template for environment variable
 cp .env.example .env.development
 ```
 
+For a full list of variables and descriptions, see [docs/00-environment.md](docs/00-environment.md).
+
 ### 2️⃣ Fill in `.env.development`
 
 Example:
@@ -58,6 +60,26 @@ POSTGRES_PASSWORD=postgres
 
 ACCESS_TOKEN_SECRET=my_access_secret
 REFRESH_TOKEN_SECRET=my_refresh_secret
+
+COOKIE_SECRET=my_cookie_secret
+
+ORIGIN=*
+
+# Google OAuth2
+GOOGLE_CLIENT_ID=48354135906-jfp9jfi85mj291f9am8c63d14geusncb.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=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
+GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
+
+# Resend
+RESEND_API_KEY=re_ceQb8xzC_BZteVkvx7ewLNpihTh52U1hU
+MAIL_FROM="CodeForge <onboarding@resend.dev>"
+
+# Account restore OTP
+OTP_TTL_SECONDS=600
+OTP_LENGTH=6
+OTP_MAX_REQUESTS=3
+OTP_REQUEST_WINDOW_SECONDS=900
+OTP_MAX_VERIFY_ATTEMPTS=5
 ```
 
 ### ⚠️ Important
@@ -66,6 +88,11 @@ REFRESH_TOKEN_SECRET=my_refresh_secret
 - `REDIS_HOST=redis`
 
 These are service names from `docker-compose.yml`.
+
+- `COOKIE_SECRET`, `ORIGIN` — signed cookies and CORS; `ORIGIN=*` is fine locally; in production use your frontend URL
+- `GOOGLE_*` — Google sign-in; `GOOGLE_REDIRECT_URI` must match the URL registered in Google Console
+- `RESEND_*` — OTP emails (password reset / account restore); without these, send-mail requests return **502**
+- `OTP_*` — OTP TTL and rate limits in Redis; defaults from `.env.example` are usually enough
 
 ## 🚀 Running the project
 
