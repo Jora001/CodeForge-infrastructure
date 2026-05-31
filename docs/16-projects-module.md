@@ -138,7 +138,7 @@ Invalid `positions` JSON → **400** `positions must be valid JSON` or `position
 | No company on project | 400 | `Project has no company assigned` |
 | Duplicate apply | 409 | `Already applied for this position` |
 | Not pending | 400 | `Application is not pending` |
-| Invalid positions JSON | 400 | See `PROJECT_POSITIONS_*` in [00-error-reference.md](00-error-reference.md) |
+| Invalid positions JSON | 400 | `positions must be valid JSON`, `positions must be a JSON array`, or `positions[i] requires positionName string` — see [00-error-reference.md](00-error-reference.md) |
 
 ## Architecture
 

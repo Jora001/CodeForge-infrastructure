@@ -17,6 +17,8 @@ This folder contains module-level API documentation for the CodeForge backend. I
 | Metrics | `GET /metrics` (Prometheus, outside `/api`) |
 | Swagger (dev) | `GET /api-docs` |
 
+**Source code paths:** paths such as `src/...`, `common/...`, and `migrations/...` in module docs refer to the [CodeForge backend](https://github.com/armenpapikya/CodeForge-backend) repository, not this infrastructure repository.
+
 ### Roles
 
 | Role | Constant | Typical access |

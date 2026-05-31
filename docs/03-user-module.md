@@ -212,6 +212,8 @@ sequenceDiagram
 3. Clear `accessToken` and `refreshToken` cookies.
 4. `201` — `{ message: "User deleted successfuly" }`.
 
+> Response message contains a typo in the backend API (`successfuly`); documented as-is for accuracy.
+
 ### Related
 
 | Next action | Endpoint |

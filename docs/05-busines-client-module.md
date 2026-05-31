@@ -98,6 +98,8 @@ sequenceDiagram
 | Unsupported permission | 400 | `unsupported permission` |
 | Missing userId/businessId | 400 | `userId and businessId are required` |
 | Validation | 400 | Company DTO messages |
+
+> Request body field is `companyId`, but the validation error text says `businessId` (backend `IS_REQUIRED_IDS` constant).
 | Not found | 404 | Service-specific |
 
 ## Update (PUT /api/busines-client/:id)

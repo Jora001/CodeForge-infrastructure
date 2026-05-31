@@ -58,21 +58,21 @@ POSTGRES_DB=codeforge
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
 
-ACCESS_TOKEN_SECRET=my_access_secret
-REFRESH_TOKEN_SECRET=my_refresh_secret
+ACCESS_TOKEN_SECRET=change_me_access_token_secret
+REFRESH_TOKEN_SECRET=change_me_refresh_token_secret
 
-COOKIE_SECRET=my_cookie_secret
+COOKIE_SECRET=change_me_cookie_secret
 
 ORIGIN=*
 
-# Google OAuth2
-GOOGLE_CLIENT_ID=48354135906-jfp9jfi85mj291f9am8c63d14geusncb.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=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
+# Google OAuth2 (create credentials at https://console.cloud.google.com/)
+GOOGLE_CLIENT_ID=123456789012-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-fake_google_client_secret_replace_me
 GOOGLE_REDIRECT_URI=http://localhost:3000/api/auth/google/callback
 
-# Resend
-RESEND_API_KEY=re_ceQb8xzC_BZteVkvx7ewLNpihTh52U1hU
-MAIL_FROM="CodeForge <onboarding@resend.dev>"
+# Resend (https://resend.com/api-keys)
+RESEND_API_KEY=re_fake_resend_api_key_replace_me
+MAIL_FROM="CodeForge <noreply@example.com>"
 
 # Account restore OTP
 OTP_TTL_SECONDS=600
@@ -90,8 +90,8 @@ OTP_MAX_VERIFY_ATTEMPTS=5
 These are service names from `docker-compose.yml`.
 
 - `COOKIE_SECRET`, `ORIGIN` — signed cookies and CORS; `ORIGIN=*` is fine locally; in production use your frontend URL
-- `GOOGLE_*` — Google sign-in; `GOOGLE_REDIRECT_URI` must match the URL registered in Google Console
-- `RESEND_*` — OTP emails (password reset / account restore); without these, send-mail requests return **502**
+- `GOOGLE_*` — Google sign-in; replace placeholders with credentials from Google Console; `GOOGLE_REDIRECT_URI` must match the URL registered there
+- `RESEND_*` — OTP emails (password reset / account restore); replace `RESEND_API_KEY` with your Resend key; without valid values, send-mail requests return **502**
 - `OTP_*` — OTP TTL and rate limits in Redis; defaults from `.env.example` are usually enough
 
 ## 🚀 Running the project

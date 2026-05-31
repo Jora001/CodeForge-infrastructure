@@ -1,6 +1,6 @@
 # Error Reference
 
-Errors are defined in [`common/constants/exceptions.constants.js`](../common/constants/exceptions.constants.js). Services attach `error.status` before throwing; `errorMiddleware` responds with `{ message: err.message }`.
+Errors are defined in [`common/constants/exceptions.constants.js`](https://github.com/armenpapikya/CodeForge-backend/blob/main/common/constants/exceptions.constants.js). Services attach `error.status` before throwing; `errorMiddleware` responds with `{ message: err.message }`.
 
 Some controllers catch errors and return **generic messages** (documented per module). This table reflects **service-layer** behavior where `err.status` is set.
 
@@ -72,7 +72,9 @@ Some controllers catch errors and return **generic messages** (documented per mo
 | `APPLICATION_ALREADY_APPLIED` | 409 | `Already applied for this position` |
 | `APPLICATION_NOT_PENDING` | 400 | `Application is not pending` |
 | `PROJECT_NO_COMPANY_ASSIGNED` | 400 | `Project has no company assigned` |
-| Positions JSON invalid | 400 | `positions must be valid JSON` / `positions must be a JSON array` |
+| `PROJECT_POSITIONS_INVALID_JSON` | 400 | `positions must be valid JSON` |
+| `PROJECT_POSITIONS_NOT_JSON_ARRAY` | 400 | `positions must be a JSON array` |
+| Dynamic positions errors | 400 | `positions[i] requires positionName string` (prefix `positions`) |
 
 ## Search
 

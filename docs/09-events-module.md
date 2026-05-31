@@ -105,7 +105,7 @@ JSON body validated via `UpdateEventDto`. **Image is not updated** via PUT in cu
 |-----------|------|---------|
 | Event not found | 404 | `Event not found` |
 | Invalid duration | 400 | `duration is required` / unsupported value |
-| Date validation | 400 | `open must be before close` / date required messages |
+| Date validation | 400 | `open date must be before close date` (fields `start`/`end`) / date required messages |
 | Missing companyId | 400 | DTO validation |
 | Upload too large | 400 | Multer limit |
 

@@ -72,7 +72,7 @@ Company management module. Provides CRUD for companies: list view, details, upda
 | Condition | HTTP | Message |
 |-----------|------|---------|
 | Company not found | 404 | `not found` |
-| Validation (email, dates) | 400 | `open must be before close`, syntax errors |
+| Validation (email, dates) | 400 | `open date must be before close date`, syntax errors |
 | Server error | 500 | Handler default |
 
 ## Flow: Company creation
